@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Я люблю тебя Катя!</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Pacifico', cursive, sans-serif;
+  }
+
+  #text-container {
+    font-size: 48px;
+    font-weight: normal;
+    display: flex;
+    flex-wrap: wrap;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .letter {
+    opacity: 0;
+    display: inline-block;
+    margin: 2px;
+    animation: fadeIn 0.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Мягкая рамка и стиль для угловых фраз */
+  .corner-phrase {
+    position: fixed;
+    font-size: 24px;
+    font-family: 'Pacifico', cursive;
+    font-weight: normal;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    white-space: nowrap;
+  }
+  #top-left { top: 20px; left: 20px; }
+  #top-right { top: 20px; right: 20px; }
+  #bottom-left { bottom: 20px; left: 20px; }
+  #bottom-right { bottom: 20px; right: 20px; }
+</style>
+<!-- Подключение шрифта для романтичного настроя -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div id="text-container"></div>
+
+<div id="top-left" class="corner-phrase"></div>
+<div id="top-right" class="corner-phrase"></div>
+<div id="bottom-left" class="corner-phrase"></div>
+<div id="bottom-right" class="corner-phrase"></div>
+
+<script>
+  const mainText = "Я⠀люблю⠀тебя!";
+  const container = document.getElementById('text-container');
+
+  // Создаём каждую букву как отдельный <span>
+  mainText.split('').forEach((char, index) => {
+    const span = document.createElement('span');
+    span.textContent = char;
+    span.className = 'letter';
+    span.style.animationDelay = `${index * 0.3}s`;
+    container.appendChild(span);
+  });
+
+  // Функция для анимации фраз по углам с разделением на слова
+  function animatePhrase(elementId, phrase, delayStart=0) {
+    const element = document.getElementById(elementId);
+    element.innerHTML = ''; // Очистка
+    const words = phrase.split(' ');
+    let totalDelay = delayStart;
+    words.forEach((word, index) => {
+      Array.from(word).forEach((char) => {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.className = 'letter';
+        span.style.animationDelay = `${totalDelay}s`;
+        element.appendChild(span);
+        totalDelay += 0.3;
+      });
+      if (index < words.length - 1) {
+        const spaceSpan = document.createElement('span');
+        spaceSpan.textContent = ' ';
+        spaceSpan.className = 'letter';
+        spaceSpan.style.animationDelay = `${totalDelay}s`;
+        element.appendChild(spaceSpan);
+        totalDelay += 0.3;
+      }
+    });
+  }
+
+  // Анимация фраз
+  animatePhrase('top-left', 'Любимая!)', 0);
+  animatePhrase('top-right', 'Солнышко!)', 1);
+  animatePhrase('bottom-left', 'Лучшая!)', 2);
+  animatePhrase('bottom-right', 'Умничка!', 3);
+</script>
+
+</body>
+</html>
